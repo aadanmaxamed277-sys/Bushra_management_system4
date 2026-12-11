@@ -1,0 +1,34 @@
+BUSHRA API v1
+
+Base URL:
+  http://127.0.0.1:5000/api/v1/
+  Production: https://YOUR-RENDER-URL/api/v1/
+
+Public:
+  GET  health
+  POST auth/login
+
+Bearer token required:
+  POST auth/logout
+  GET  auth/me
+  GET  resources
+  GET  {resource}?limit=200&offset=0
+  POST {resource}
+  GET  {resource}/{id}
+  PUT  {resource}/{id}
+  PATCH {resource}/{id}
+  DELETE {resource}/{id}
+
+Resources:
+  students, teachers, parents, subjects, classes, attendance, exams,
+  teacher_fees, fees, expenses, seating, timetable, exam_catalog,
+  fee_rates, fee_discounts, promotion_history, settings, users, permissions.
+
+POST/PUT JSON tusaale:
+  {"name":"Arday Tusaale","class_name":"Fasalka 1aad","status":"Active"}
+
+Ogow:
+- Xogta fields-ka saxda ah ka eeg qaybta Website-ka ama app.py.
+- users, permissions, settings iyo promotion_history waxaa xaddiday API-ga.
+- API-ga wuxuu isticmaalaa isla database-ka Flask website-ka.
+- Ha ku darin password ama token gudaha code dadweyne/repository.

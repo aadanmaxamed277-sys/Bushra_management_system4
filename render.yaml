@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bushra-management-system
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /api/v1/health
+    disk:
+      name: bushra-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/bushra_school.db
+      - key: BUSHRA_SECRET_KEY
+        generateValue: true
